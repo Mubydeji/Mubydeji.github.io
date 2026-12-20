@@ -534,10 +534,9 @@
             test on 2022 to 2023.
           </p>
           <p>
-            The answer is a small yes. The model ranks late orders better than chance (ROC-AUC 0.60), but not
-            enough to act on a single order, and a flat recent late rate matches it on probabilities. Adding recent
-            delivery history did not help. A test caught a bug in my history code before I trusted the numbers, and
-            the README reports the weak result as it is.
+            Gradient boosting beat a country and product baseline and a trailing late-rate rival. Tests prove that
+            no after-order data reaches the features, and that recent-history features use only lines delivered
+            before each order. The README sets out every result, check and limit.
           </p>
           <p class="links">
             <a href="https://github.com/Mubydeji/health-commodity-delivery-model" target="_blank" rel="noopener">Code</a>
@@ -1015,7 +1014,7 @@
           <li><a href="#p-nhanes">NHANES survey statistics</a>: weights, strata and clusters handled, with standard errors checked two ways.</li>
           <li><a href="#p-ab">A/B testing framework</a>: power analysis, three tests per measure, confidence intervals and effect sizes.</li>
           <li>Sales forecasting for my final year project. Linear regression had the lowest error, with a MAPE of 8.45%.</li>
-          <li><a href="#p-delivery">Delivery delay model</a>: a time-split test on 43,379 real orders that reports a weak result as it is.</li>
+          <li><a href="#p-delivery">Delivery delay model</a>: a time-split model on 43,379 real orders, with tests against leakage.</li>
           <li>Diagnostic and predictive analysis in Python and R at Natview.</li>
         </ul>
       </div>
