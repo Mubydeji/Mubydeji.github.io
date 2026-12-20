@@ -469,7 +469,7 @@
       <article class="proj" data-kind="text" id="p-validator">
         <div class="proj-text">
           <h3>Clinical NLP validator</h3>
-          <p class="stack">Python, Groq API, Llama 3.3, Streamlit</p>
+          <p class="stack">Python, Gemini API, Streamlit, pytest</p>
           <p>
             A language model reads a clinical note and returns 11 fields, such as the diagnosis and the
             follow-up date. How often is it wrong? This tool scores every field against the right answer
@@ -488,7 +488,7 @@
           <p class="fig-title">220 field checks, one square each</p>
           <div class="dots" data-total="220" data-bad="5" role="img" aria-label="215 of 220 fields correct, 5 wrong or missing"></div>
           <p class="legend"><span>215 correct</span><span class="l-bad">5 wrong or missing</span></p>
-          <p class="fig-note">The model invented no values. 15 of 20 notes scored 100%, and the mean score was 97.7%.</p>
+          <p class="fig-note">The model invented no values. 15 of 20 notes scored 100%, and the mean score was 97.7%. These scores come from my first run, on Llama 3.3 through Groq, before Groq retired that model. The code now runs on Gemini.</p>
         </div>
       </article>
 
@@ -569,7 +569,7 @@
           <ol class="flow">
             <li>The question is turned into a vector with all-MiniLM-L6-v2.</li>
             <li>ChromaDB finds the closest chunks of text. Each chunk is 900 characters, with a 150-character overlap.</li>
-            <li>The top 3 to 8 chunks go to Gemini 2.5 Flash with the question.</li>
+            <li>The top 3 to 8 chunks go to Gemini 3.6 Flash with the question.</li>
             <li>Gemini answers from those chunks only, and the app shows the sources.</li>
           </ol>
         </div>
