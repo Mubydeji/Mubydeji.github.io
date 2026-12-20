@@ -59,14 +59,14 @@
     mark { background: var(--sun); color: var(--ink); padding: 0.02em 0.28em; border-radius: 7px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
     /* Top bar */
-    .topbar { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar { position: sticky; top: 0; z-index: 200; background: rgba(30,24,56,0.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); }
     .topbar-in { display: flex; align-items: center; gap: 1.5rem; height: 68px; }
     .brand { display: inline-flex; align-items: center; line-height: 0; }
     .brand svg { width: 88px; height: 60px; display: block; }
     .topnav { display: flex; gap: 1.5rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
     .topnav::-webkit-scrollbar { display: none; }
-    .topnav a { color: var(--ink); text-decoration: none; font-size: 0.93rem; font-weight: 600; white-space: nowrap; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
-    .topnav a:hover { color: var(--primary-dark); border-bottom-color: var(--sun); }
+    .topnav a { color: #fff; text-decoration: none; font-size: 0.93rem; font-weight: 600; white-space: nowrap; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+    .topnav a:hover { color: var(--sun); border-bottom-color: var(--sun); }
     .cv-link { background: var(--primary); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; padding: 0.55rem 1.15rem; border-radius: 999px; white-space: nowrap; }
     .cv-link:hover { background: var(--primary-dark); color: #fff; }
 
@@ -109,7 +109,7 @@
     /* Areas of work */
     .strands { background: var(--bg); padding: 7rem 0 4rem; }
     .strands h2, .band h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 1rem; }
-    .strand-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.6rem; }
+    .strand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 1.6rem; }
     .strand { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.5rem 1.2rem; transition: transform 0.25s, box-shadow 0.25s; }
     .strand:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .strand h3 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1.3; color: var(--ink); margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 0.7rem; }
@@ -401,12 +401,12 @@
     <div class="hero-top">
       <div class="hero-copy">
         <h1><span>Mubarak</span><span>Adedeji</span></h1>
-        <p class="hero-lead">Data Analyst: <mark>health data</mark>, analytics and machine learning</p>
+        <p class="hero-lead">Data pipelines, analytics and machine learning for <mark>health data</mark></p>
         <p class="hero-text">
-          Data Analyst at Natview Foundation for Technology Innovation, Kaduna. I analyse health and supply
-          chain data and report to Kaduna State Government and relevant stakeholders. I also build the data
-          pipelines behind the reports and train machine learning models. Over 3 years in public health,
-          government and retail data.
+          Data Analyst at Natview Foundation for Technology Innovation, Kaduna. Most of my work is building the
+          data pipelines and checks behind health and supply chain reports for Kaduna State Government and
+          relevant stakeholders. I also analyse the data and train machine learning models. Over 3 years in
+          public health, government and retail data.
         </p>
         <div class="actions">
           <a class="btn btn-gold" href="Mubarak%20Adedeji%20CV.pdf" download>Download CV</a>
@@ -434,6 +434,15 @@
     <h2>Areas of work</h2>
     <div class="strand-grid">
       <article class="strand">
+        <h3>Pipelines and data systems</h3>
+        <ul>
+          <li>Python and SQL pipelines for state supply chain reports. Each run is logged, checked for duplicates before loading and checked for row counts after.</li>
+          <li>ODK Central data loaded to a cloud database every morning.</li>
+          <li>Register photo transfer cut from 45 minutes to a few minutes (about 1,500 files).</li>
+          <li>Facility data pipeline on made-up data: dbt models on DuckDB with 31 data tests.</li>
+        </ul>
+      </article>
+      <article class="strand">
         <h3>Analysis and reports</h3>
         <ul>
           <li>Monthly execution and supply chain performance reports for Kaduna State Government and relevant stakeholders.</li>
@@ -446,9 +455,8 @@
         <h3>Collecting and checking data</h3>
         <ul>
           <li>Zero-error dataset across 130+ facilities in 6 LGAs (Longitudinal Study 2.0).</li>
-          <li>ODK Central data loaded to a cloud database every morning.</li>
           <li>Facility register photos checked against reported figures.</li>
-          <li>Register photo transfer cut from 45 minutes to a few minutes (about 1,500 files).</li>
+          <li>Training and supervising enumerators and data collectors in the field.</li>
         </ul>
       </article>
       <article class="strand">
