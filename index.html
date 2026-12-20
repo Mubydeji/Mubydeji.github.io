@@ -438,7 +438,7 @@
           <p class="stack">Python, DuckDB, dbt, GitHub Actions</p>
           <p>
             Facility stock, survey and indicator data arrives with repeat reports, mistyped facility codes and
-            quantities in the wrong unit. This pipeline cleans four raw files, checks the result with 29 data tests
+            quantities in the wrong unit. This pipeline cleans four raw files, checks the result with 31 data tests
             and lists every row it rejected, with the reason.
           </p>
           <p>
@@ -454,7 +454,7 @@
           <ol class="flow">
             <li>A seeded generator writes four raw files with planted errors.</li>
             <li>dbt fixes facility codes, sets types, converts boxes to units and keeps the latest report.</li>
-            <li>29 data tests run. A bad row must make them fail.</li>
+            <li>31 data tests run. Bad data must make them fail.</li>
             <li>A report compares planted errors with errors found.</li>
           </ol>
           <p class="fig-note">Found and matched: 159 repeat stock reports, 90 unknown facilities and 192 mistyped codes.</p>
@@ -999,7 +999,7 @@
         <ul>
           <li>Built a three-layer data warehouse with checks at each layer. It cut analyst query time by about 40%.</li>
           <li>Manage the cloud database behind Natview's supply chain and study web tools.</li>
-          <li><a href="#p-pipeline">Facility data pipeline</a>: dbt models on DuckDB with 29 data tests, and a report of every rejected row.</li>
+          <li><a href="#p-pipeline">Facility data pipeline</a>: dbt models on DuckDB with 31 data tests, incremental loads, a raw file contract and a report of every rejected row.</li>
           <li>Wrote and teach a SQL for Data Analysis module on MySQL 8.4 at StoneTech Academy.</li>
         </ul>
       </div>
