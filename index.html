@@ -432,6 +432,97 @@
 
     <div id="proj-list">
 
+      <article class="proj" data-kind="data" id="p-pipeline">
+        <div class="proj-text">
+          <h3>Facility data pipeline</h3>
+          <p class="stack">Python, DuckDB, dbt, GitHub Actions</p>
+          <p>
+            Facility stock, survey and indicator data arrives with repeat reports, mistyped facility codes and
+            quantities in the wrong unit. This pipeline cleans four raw files, checks the result with 29 data tests
+            and lists every row it rejected, with the reason.
+          </p>
+          <p>
+            The data is made up. I planted known errors, so the report can set what the pipeline found against what
+            I planted. Every one matched. A test also adds one bad row and checks that the build fails.
+          </p>
+          <p class="links">
+            <a href="https://github.com/Mubydeji/facility-data-pipeline" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+        <div class="fig">
+          <p class="fig-title">What one command does</p>
+          <ol class="flow">
+            <li>A seeded generator writes four raw files with planted errors.</li>
+            <li>dbt fixes facility codes, sets types, converts boxes to units and keeps the latest report.</li>
+            <li>29 data tests run. A bad row must make them fail.</li>
+            <li>A report compares planted errors with errors found.</li>
+          </ol>
+          <p class="fig-note">Found and matched: 159 repeat stock reports, 90 unknown facilities and 192 mistyped codes.</p>
+        </div>
+      </article>
+
+      <article class="proj" data-kind="stats" id="p-nhanes">
+        <div class="proj-text">
+          <h3>Survey statistics on NHANES</h3>
+          <p class="stack">Python, pandas, NumPy, SciPy, GitHub Actions</p>
+          <p>
+            NHANES is a US health survey with weights, strata and clusters. A plain average of its rows gives the
+            wrong answer and a margin of error that is too small. I wrote the survey estimates myself: weighted
+            shares, linearised standard errors and a design effect.
+          </p>
+          <p>
+            I checked them two ways. A jackknife gives the same standard error to four decimals, and a weighted
+            regression gives the same estimate. In 2017 to 2018, 34.0% of US adults had high blood pressure
+            (95% CI 30.6 to 37.6) and 13.4% had diabetes (95% CI 12.1 to 14.8).
+          </p>
+          <p class="links">
+            <a href="https://github.com/Mubydeji/nhanes-survey-design" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+        <div class="fig">
+          <p class="fig-title">Share of US adults by age group, 2017 to 2018</p>
+          <div class="bars">
+            <span class="grp">High blood pressure</span>
+            <span>18 to 39</span><span class="track"><span class="fill" style="width:8.12%"></span></span><span class="val">8.1%</span>
+            <span>40 to 59</span><span class="track"><span class="fill" style="width:36.66%"></span></span><span class="val">36.7%</span>
+            <span>60 and over</span><span class="track"><span class="fill" style="width:64.99%"></span></span><span class="val">65.0%</span>
+            <span class="grp">Diabetes</span>
+            <span>18 to 39</span><span class="track"><span class="fill gold" style="width:2.86%"></span></span><span class="val">2.9%</span>
+            <span>40 to 59</span><span class="track"><span class="fill gold" style="width:14.34%"></span></span><span class="val">14.3%</span>
+            <span>60 and over</span><span class="track"><span class="fill gold" style="width:26.59%"></span></span><span class="val">26.6%</span>
+          </div>
+          <p class="fig-note">Crude rates, not adjusted for age. 213 adults with no blood pressure reading are left out of the blood pressure figures.</p>
+        </div>
+      </article>
+
+      <article class="proj" data-kind="data" id="p-surveycto">
+        <div class="proj-text">
+          <h3>SurveyCTO stock check form</h3>
+          <p class="stack">XLSForm, SurveyCTO, Python, pyxform</p>
+          <p>
+            A sample form for a health facility stock check. The enumerator types a facility ID, and the form looks
+            up the facility's name, area and last visit's stock from a file that ships with it.
+          </p>
+          <p>
+            It skips questions that do not apply and asks for a second look when a count is more than 3 times last
+            visit's. Labels are in English, with a Hausa draft. All data is made up. 20 automated tests check the
+            form's logic and that it converts with pyxform.
+          </p>
+          <p class="links">
+            <a href="https://github.com/Mubydeji/surveycto-facility-stock-form" target="_blank" rel="noopener">Code</a>
+          </p>
+        </div>
+        <div class="fig">
+          <p class="fig-title">How the form branches</p>
+          <ol class="flow">
+            <li>The ID is looked up. An unknown ID stops the form with a warning.</li>
+            <li>A closed facility skips every stock question and is asked why.</li>
+            <li>In stock: ask the quantity. A count over 3 times last visit's needs a confirm.</li>
+            <li>Out of stock: ask how many days it was out in the last 30.</li>
+          </ol>
+        </div>
+      </article>
+
       <article class="proj" data-kind="ml" id="p-xray">
         <div class="proj-text">
           <h3>Chest X-ray pneumonia classifier</h3>
@@ -889,6 +980,7 @@
       <div class="skill">
         <div><h3>Statistics</h3><p class="kit">Python, R, hypothesis tests, forecasting</p></div>
         <ul>
+          <li><a href="#p-nhanes">NHANES survey statistics</a>: weights, strata and clusters handled, with standard errors checked two ways.</li>
           <li><a href="#p-ab">A/B testing framework</a>: power analysis, three tests per measure, confidence intervals and effect sizes.</li>
           <li>Sales forecasting for my final year project. Linear regression had the lowest error, with a MAPE of 8.45%.</li>
           <li>Diagnostic and predictive analysis in Python and R at Natview.</li>
@@ -903,10 +995,11 @@
         </ul>
       </div>
       <div class="skill">
-        <div><h3>SQL</h3><p class="kit">PostgreSQL, MySQL, SQLite, Google Cloud SQL</p></div>
+        <div><h3>SQL</h3><p class="kit">PostgreSQL, MySQL, SQLite, Google Cloud SQL, DuckDB, dbt</p></div>
         <ul>
           <li>Built a three-layer data warehouse with checks at each layer. It cut analyst query time by about 40%.</li>
           <li>Manage the cloud database behind Natview's supply chain and study web tools.</li>
+          <li><a href="#p-pipeline">Facility data pipeline</a>: dbt models on DuckDB with 29 data tests, and a report of every rejected row.</li>
           <li>Wrote and teach a SQL for Data Analysis module on MySQL 8.4 at StoneTech Academy.</li>
         </ul>
       </div>
@@ -929,6 +1022,7 @@
         <div><h3>Field and health data</h3><p class="kit">ODK Central, DHIS2, survey design, interviews</p></div>
         <ul>
           <li>Designed a 60-variable ODK form for a maternal health study, with range checks and cross-field validation.</li>
+          <li><a href="#p-surveycto">SurveyCTO stock check form</a>: skip logic, preloaded facility data and a check on counts that jump.</li>
           <li>Supervise collection across 130+ facilities and work with facility staff and community health workers.</li>
           <li>Ran key informant interviews and focus group discussions with the Kaduna State Bureau of Statistics and the Ministry of Health.</li>
           <li>Build charts and facility comments for NHMIS reports from DHIS2 data.</li>
