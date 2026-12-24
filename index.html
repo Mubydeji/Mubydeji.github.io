@@ -328,7 +328,7 @@
       .proj { grid-template-columns: 1fr; gap: 1.6rem; padding: 1.6rem; }
       .skill, .job { grid-template-columns: 1fr; gap: 0.5rem; }
       .g-row { grid-template-columns: 1fr; gap: 0.2rem; }
-      .g-years { display: none; }
+      .g-years > span:first-child { display: none; }
       .two { grid-template-columns: 1fr; }
       .band { padding: 3.5rem 0; }
       .contact { padding: 4rem 0; }
@@ -373,6 +373,25 @@
       * { transition: none !important; animation: none !important; }
       .js .rv { opacity: 1; transform: none; }
     }
+    @media (min-width: 561px) and (max-width: 760px) {
+      html { scroll-padding-top: 116px; }
+      .topbar-in { flex-wrap: wrap; height: auto; padding-top: 0.3rem; padding-bottom: 0.3rem; row-gap: 0; }
+      .cv-link { margin-left: auto; }
+      .topnav { order: 3; width: 100%; margin-left: 0; }
+    }
+    .cl-dash { display: flex; flex-direction: column; }
+    .cl-dash figcaption { order: -1; justify-content: flex-end; padding: 0.1rem 0.3rem 0.4rem; }
+    .try .verdict { scroll-margin-bottom: 96px; }
+    @media (max-width: 560px) { .g-years span { font-size: 0.7rem; } }
+    @media (max-width: 360px) { .g-years .g-track span:first-child { display: none; } }
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+      .js .rv { opacity: 1 !important; transform: none !important; }
+      .topbar, .dock, .skip, .try { display: none !important; }
+      .hero, .contact { padding: 1.5rem 0; }
+      .band { padding: 1.5rem 0; }
+      .proj, .case, .job, .stop, .strand, .skill { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -404,7 +423,7 @@
         <p class="hero-lead">I make <mark>health data</mark> clean, correct and useful</p>
         <p class="hero-text">
           I am a Data Analyst at Natview Foundation in Kaduna. I collect data, check it, move it into databases
-          and turn it into reports. I also build models that predict things. I have over 3 years of experience
+          and turn it into reports for Kaduna State Government. I also use Python and SQL to run slow steps automatically. I have over 3 years of experience
           in health, government and retail.
         </p>
         <div class="actions">
@@ -436,23 +455,23 @@
         <h3>Moving data</h3>
         <ul>
           <li>I write Python and SQL that carries monthly stock reports into a database.</li>
-          <li>Survey answers reach the database every morning without anyone copying them.</li>
+          <li>Health facility survey answers reach the database every morning without anyone copying them.</li>
           <li>Uploading clinic register photos to Google Drive took 45 minutes. I made the uploads run at the same time and cut it to under 5.</li>
         </ul>
       </article>
       <article class="strand">
         <h3>Reports</h3>
         <ul>
-          <li>I write monthly supply reports for Kaduna State Government and others who use them.</li>
-          <li>I found repeated stock figures at 44 of 242 health facilities.</li>
+          <li>I write monthly reports on health supplies for Kaduna State Government.</li>
+          <li>My checks of monthly stock figures flagged 44 of 242 health facilities for repeats.</li>
           <li>My Power BI and Excel reports at Bilsun Textile cut overstock by 15%.</li>
         </ul>
       </article>
       <article class="strand">
         <h3>Field work</h3>
         <ul>
-          <li>I led data collection at 130+ health facilities in 6 local governments.</li>
-          <li>The final dataset had zero errors.</li>
+          <li>I led stock data collection at 130+ health facilities in 6 local governments.</li>
+          <li>The collection form checked answers as they were typed, and the final data had no errors.</li>
           <li>I train and supervise the people who collect the data.</li>
         </ul>
       </article>
@@ -479,7 +498,7 @@
         <div class="proj-text">
           <h3>Following up sales enquiries</h3>
           <p class="stack">n8n, Gemini, PostgreSQL (Supabase), JavaScript</p>
-          <p>When someone fills in a contact form, the system scores how serious they are and writes a reply. I read the reply and approve it before it is sent.</p>
+          <p>When someone fills in a contact form, the system scores how likely they are to buy and writes a reply. I read the reply and approve it before it is sent.</p>
           <p>It also answers price questions. Prices come from a price list, so the AI cannot make one up. The sample data is made up.</p>
           <p class="links">
             <a href="https://github.com/Mubydeji/lead-desk" target="_blank" rel="noopener">Code</a>
@@ -488,7 +507,7 @@
         <div class="fig">
           <p class="fig-title">What happens to an enquiry</p>
           <ol class="flow">
-            <li>The form is checked. The same person is saved only once.</li>
+            <li>The form is checked. The same enquiry is saved only once.</li>
             <li>AI scores the enquiry and writes a reply.</li>
             <li>I approve the reply by email.</li>
             <li>If something breaks, I get an email.</li>
@@ -524,7 +543,7 @@
         <div class="proj-text">
           <h3>Blood pressure and diabetes in US adults</h3>
           <p class="stack">Python, pandas, NumPy, SciPy, GitHub Actions</p>
-          <p>A US health survey asks some groups more often than others, so a simple average gives the wrong answer. I did the sums that correct for this.</p>
+          <p>A US health survey asks some groups more often than others, so a simple average gives the wrong answer. I weighted each person's answer to correct this.</p>
           <p>For 2017 to 2018, about 34 in 100 adults had high blood pressure and 13 in 100 had diabetes. I checked the results in two ways.</p>
           <p class="links">
             <a href="https://github.com/Mubydeji/nhanes-survey-design" target="_blank" rel="noopener">Code</a>
@@ -571,8 +590,8 @@
         <div class="proj-text">
           <h3>Will a medicine delivery arrive late?</h3>
           <p class="stack">Python, pandas, scikit-learn, GitHub Actions</p>
-          <p>I used 43,379 real orders of health supplies to see if lateness can be predicted on the day of the order. The model learned from 2016 to 2021 and was tested on 2022 to 2023.</p>
-          <p>It did better than simple guesses, but not by much. A dashboard shows where orders were late.</p>
+          <p>I used 43,379 real order lines for health supplies to see if lateness can be predicted on the day of the order. The model learned from 2016 to 2021 and was tested on 2022 to 2023.</p>
+          <p>It did a little better than simple guesses, too little to act on any single order. A dashboard shows where orders were late.</p>
           <p class="links">
             <a href="delivery-dashboard/">Dashboard</a>
             <a href="https://github.com/Mubydeji/health-commodity-delivery-model" target="_blank" rel="noopener">Code</a>
@@ -595,7 +614,7 @@
           <h3>Spotting pneumonia on chest X-rays</h3>
           <p class="stack">PyTorch, ResNet-50, EfficientNet-B0, Grad-CAM, FastAPI, Docker</p>
           <p>Some patients have more than one X-ray. I kept each patient's images in one group, so the model could not pass the test by remembering a patient.</p>
-          <p>It got 908 of 926 test images right. On many images it looks at the middle of the chest and not the lungs, and I say so in the project notes.</p>
+          <p>It got 908 of 926 test images right. I set its cut-off on these images, so new ones may score worse. On many images it looks at the middle of the chest and not the lungs, and I say so in the project notes.</p>
           <p class="links">
             <a href="https://pneumonia-classifier-app.onrender.com" target="_blank" rel="noopener">Open the app</a>
             <a href="https://github.com/Mubydeji/pneumonia-classifier" target="_blank" rel="noopener">Training code</a>
@@ -662,9 +681,8 @@
           <h3>Finding people at risk of diabetes</h3>
           <p class="stack">Python, scikit-learn, Streamlit</p>
           <p>A model looks at health records and flags who may have diabetes.</p>
-          <p>At first it missed half of the people who had it. I made it more careful, and it missed only 6 of 54. The cost is more false alarms.</p>
+          <p>At first it missed half of the people who had it. I lowered the level at which it flags a person, and it missed only 6 of 54, with more false alarms. I picked that level on the test group, so a new group may score worse.</p>
           <p class="links">
-            <a href="https://diabetesriskapp.streamlit.app" target="_blank" rel="noopener">Open the app</a>
             <a href="https://github.com/Mubydeji/diabetes-risk-prediction" target="_blank" rel="noopener">Code</a>
           </p>
         </div>
@@ -696,7 +714,7 @@
         <div class="fig">
           <p class="fig-title">What happens when you ask</p>
           <ol class="flow">
-            <li>It turns your question into a form it can search.</li>
+            <li>It reads your question.</li>
             <li>It finds the closest pieces of text.</li>
             <li>Gemini reads them and writes the answer.</li>
             <li>You see the answer and its sources.</li>
@@ -709,7 +727,7 @@
           <h3>Checking heart disease risk</h3>
           <p class="stack">Python, scikit-learn, Streamlit</p>
           <p>Enter 13 health measurements and the app says whether the risk is low, moderate or high.</p>
-          <p>It also shows what pushed the risk up. It learned from 303 patient records.</p>
+          <p>It was built from 297 patient records. It is a learning project and cannot diagnose anyone.</p>
           <p class="links">
             <a href="https://dsfp5app.streamlit.app" target="_blank" rel="noopener">Open the app</a>
             <a href="https://github.com/Mubydeji/Heart-Disease-UCI-" target="_blank" rel="noopener">Code</a>
@@ -718,11 +736,11 @@
         <div class="fig">
           <p class="fig-title">What matters most in this data</p>
           <ol class="rank">
-            <li>Type of chest pain</li>
             <li>Number of major blood vessels affected</li>
-            <li>Result of a thalassemia blood test</li>
-            <li>A change on the heart trace (ST depression)</li>
+            <li>Sex</li>
             <li>Highest heart rate</li>
+            <li>Result of a thalassemia blood test</li>
+            <li>Resting blood pressure</li>
           </ol>
         </div>
       </article>
@@ -731,8 +749,8 @@
         <div class="proj-text">
           <h3>Comparing two groups of patients</h3>
           <p class="stack">Python, SciPy, Statsmodels</p>
-          <p>I ran a practice trial on 768 patient records to learn how to do one properly. I worked out how many people I needed before looking at results.</p>
-          <p>Both groups came from the same people, so there should be no difference. The tests found none.</p>
+          <p>No health programme was run. I split 768 patient records into two groups at random to practise the tests used to compare groups.</p>
+          <p>Both groups came from the same set of records, so I expected no difference. The tests found none.</p>
           <p class="links">
             <a href="https://github.com/Mubydeji/healthcare-ab-testing" target="_blank" rel="noopener">Code</a>
           </p>
@@ -879,7 +897,7 @@
           <dt>What I did</dt>
           <dd>I built a web app where you type a symptom or need and get a ranked list. It still works if the AI is down.</dd>
           <dt>Result</dt>
-          <dd>Nobody has to search by hand.</dd>
+          <dd>The app returns a ranked list, with no search by hand.</dd>
         </dl>
         <p class="tools">Python, FastAPI, SQLite, Gemini and Groq APIs</p>
       </div>
@@ -932,7 +950,7 @@
       <div class="stop">
         <h3><span class="n">2</span> When typing</h3>
         <p class="how">Someone types 84 instead of 48.</p>
-        <p>I build forms that refuse numbers that cannot be right.</p>
+        <p>I build forms that refuse impossible numbers.</p>
       </div>
       <div class="stop">
         <h3><span class="n">3</span> When sending photos</h3>
@@ -1058,7 +1076,7 @@
         <p>I visit clinics, check their records and work with the staff and community health workers who fill them.</p>
       </div>
       <div>
-        <p>I finished in the top 3 of 45 fellows at Click-On Kaduna, picked from over 5,400 applicants. I now teach there and at StoneTech Academy.</p>
+        <p>Click-On Kaduna picked 45 fellows from over 5,400 applicants, and I finished in the top 3. I now teach there and at StoneTech Academy.</p>
         <p>I speak English, Yoruba and Hausa.</p>
       </div>
     </div>
@@ -1068,7 +1086,7 @@
 <section class="band band-white" id="experience">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="intro">Eight roles since 2023. In 2026 several of them overlap.</p>
+    <p class="intro">My roles since 2023. Some ran side by side.</p>
 
     <div class="gantt" role="img" aria-label="Timeline of roles from September 2023 to November 2026">
       <div class="g-row g-years">
@@ -1086,7 +1104,7 @@
       <div class="g-row"><span>PDS-FAST, Natview Technology</span><div class="g-track"><span class="g-bar teach" style="grid-column: 31 / 37"></span></div></div>
       <div class="g-row"><span>Field Data Supervisor, LS 2.0</span><div class="g-track"><span class="g-bar now" style="grid-column: 30 / 40"></span></div></div>
       <div class="g-row"><span>Fellow, DSFP 5.0</span><div class="g-track"><span class="g-bar learn" style="grid-column: 26 / 33"></span></div></div>
-      <div class="g-row"><span>Data Analyst, Bilsun Textile</span><div class="g-track"><span class="g-bar" style="grid-column: 1 / 32"></span></div></div>
+      <div class="g-row"><span>Data and Business Analyst, Bilsun</span><div class="g-track"><span class="g-bar" style="grid-column: 1 / 32"></span></div></div>
       <div class="g-row"><span>SIWES, Lagos State Ministry</span><div class="g-track"><span class="g-bar learn" style="grid-column: 8 / 15"></span></div></div>
       <p class="legend"><span class="l-navy">Data work</span><span class="l-gold">Teaching</span><span class="l-soft">Learning</span></p>
     </div>
@@ -1124,9 +1142,9 @@
         <ul>
           <li>Write code that brings monthly stock reports into a database and checks them.</li>
           <li>Cut the upload of clinic register photos to Google Drive from 45 minutes to under 5 by running uploads at the same time.</li>
-          <li>Look after the online database used by two web tools.</li>
+          <li>Manage the online database behind the supply chain and facility study web tools.</li>
           <li>Write monthly supply reports for Kaduna State Government and others who use them.</li>
-          <li>Make charts and comments for national health system reports.</li>
+          <li>Make charts and written comments on facility figures from DHIS2, the national health data system.</li>
           <li>Preparing data for a study on mothers and newborns in Kaduna.</li>
         </ul>
       </div>
@@ -1136,7 +1154,7 @@
       <p class="when">Mar 2026 to Aug 2026</p>
       <div>
         <h3>ICT Instructor and School Supervisor, PDS-FAST</h3>
-        <p class="org">Natview Technology. A World Bank project.</p>
+        <p class="org">Natview Technology. A World Bank project on teaching computer skills in schools.</p>
         <ul>
           <li>Trained 15+ teachers from 6 Kaduna schools in a 5-day course.</li>
           <li>Showed them how to teach and set tests online.</li>
@@ -1151,7 +1169,7 @@
         <h3>Field Data Supervisor, Longitudinal Study 2.0</h3>
         <p class="org">Natview Foundation for Technology Innovation, Kaduna. Funded by the Gates Foundation.</p>
         <ul>
-          <li>Led data collection at 130+ facilities in 6 local governments. The final data had zero errors.</li>
+          <li>Led data collection at 130+ facilities in 6 local governments. The collection form checked answers, and the final data had no errors.</li>
           <li>Moved the study data from spreadsheets to an online database.</li>
           <li>Wrote reports on the facilities for leadership.</li>
           <li>Interviewed staff of the Ministry of Health and the Bureau of Statistics.</li>
@@ -1166,7 +1184,7 @@
         <p class="org">Click-On Kaduna. Funded by the Gates Foundation.</p>
         <ul>
           <li>Finished among the top 3 of 45 fellows.</li>
-          <li>Built a database that made analysts' searches about 40% faster.</li>
+          <li>As a fellow, built a database that cut analysts' query time by about 40%.</li>
           <li>Built the data model for a state health dashboard.</li>
           <li>Designed a survey form with 60 questions for a mothers' health study.</li>
         </ul>
@@ -1176,7 +1194,7 @@
     <div class="job">
       <p class="when">Sep 2023 to Mar 2026</p>
       <div>
-        <h3>Data Analyst</h3>
+        <h3>Data and Business Analyst</h3>
         <p class="org">Bilsun Textile LTD</p>
         <ul>
           <li>Built sales and stock reports that cut overstock by 15% and reporting time by about 30%.</li>
@@ -1331,6 +1349,7 @@
         score.textContent = 'Bad records caught so far: ' + caught;
         verdict.textContent = 'Stopped. Nothing was loaded.';
       }
+      if (window.innerWidth <= 960) verdict.scrollIntoView({ block: 'nearest' });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     document.querySelectorAll('.try-ideas button').forEach(function (b) {
@@ -1357,6 +1376,9 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
   })();
+</script>
+<script>
+  window.addEventListener('beforeprint', function () { document.querySelectorAll('details.case').forEach(function (d) { d.open = true; }); });
 </script>
 </body>
 </html>
